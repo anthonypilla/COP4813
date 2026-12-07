@@ -729,17 +729,28 @@ function displayStage() {
 
     nextButton.hidden = true;
 
-    stage.choices.forEach((choice, index) => {
+        // Randomize answer choices for this stage
+    const shuffledChoices = [...stage.choices];
+    
+    for (let i = shuffledChoices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+    
+        [shuffledChoices[i], shuffledChoices[j]] =
+            [shuffledChoices[j], shuffledChoices[i]];
+    }
+    
+    // Display randomized answer choices
+    shuffledChoices.forEach((choice, index) => {
         const button = document.createElement("button");
-
+    
         button.type = "button";
         button.className = "answer-choice";
         button.textContent = choice.text;
-
+    
         button.addEventListener("click", () => {
             checkAnswer(index);
         });
-
+    
         answerChoices.appendChild(button);
         answerButtons.push(button);
     });
@@ -759,7 +770,9 @@ function checkAnswer(selectedAnswer) {
 
     const challenge = repairChallenges[currentRound];
     const stage = challenge.stages[currentStage];
-    const selectedChoice = stage.choices[selectedAnswer];
+    const selectedChoice = stage.choices.find(
+    choice => choice.text === answerButtons[selectedAnswer].textContent
+);
 
     const isCorrect = selectedChoice.best === true;
     const isFinalRepair = stage.type === "repair";
@@ -827,7 +840,11 @@ function checkAnswer(selectedAnswer) {
         feedbackMessage.className = "incorrect-feedback";
         answerButtons[selectedAnswer].classList.add("incorrect-answer");
 
-        const correctIndex = stage.choices.findIndex(choice => choice.best);
+        const correctIndex = answerButtons.findIndex(button =>
+        stage.choices.find(choice =>
+            choice.text === button.textContent && choice.best
+        )
+        );
         answerButtons[correctIndex].classList.add("correct-answer");
     }
 
