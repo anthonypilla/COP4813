@@ -18,6 +18,7 @@ let totalDecisions = 0;
 let health = 100;
 let answered = false;
 
+
 const repairChallenges = [
     {
         title: "Unexpected System Crashes",
@@ -30,25 +31,25 @@ const repairChallenges = [
                     "The computer starts normally, but restarts occur more frequently when the employee runs demanding applications. What should you investigate first?",
                 choices: [
                     {
-                        text: "Examine Windows Event Viewer for critical errors.",
+                        text: "Review Event Viewer for critical hardware and system errors.",
                         best: true,
                         result:
                             "Event Viewer shows unexpected shutdown events and hardware-related errors occurring shortly before the restarts."
                     },
                     {
-                        text: "Immediately reinstall Windows.",
+                        text: "Check Windows Update history for recent driver problems.",
                         result:
-                            "Reinstalling Windows does not address the possibility of a hardware problem. You have not gathered enough evidence to justify this action."
+                            "No recent driver updates appear to explain the crashes. The timing of the memory upgrade still needs investigation."
                     },
                     {
-                        text: "Replace the computer's power supply.",
+                        text: "Inspect the power supply for possible electrical problems.",
                         result:
-                            "A failing power supply can cause restarts, but there is not enough evidence to identify it as the cause."
+                            "The power supply appears to be operating normally. There is not enough evidence to identify it as the cause."
                     },
                     {
-                        text: "Delete temporary files and clear the browser cache.",
+                        text: "Review Task Manager for unusually high resource usage.",
                         result:
-                            "Cleaning temporary files is unlikely to resolve unexpected system restarts associated with a recent hardware upgrade."
+                            "Resource usage increases during demanding tasks, but this alone does not explain the hardware-related errors."
                     }
                 ]
             },
@@ -58,25 +59,25 @@ const repairChallenges = [
                     "The system logs show hardware-related errors. The customer confirms that the memory upgrade was the only recent hardware change. What should you do next?",
                 choices: [
                     {
-                        text: "Run Windows Memory Diagnostic or an equivalent memory test.",
+                        text: "Run a memory diagnostic to check the newly installed modules.",
                         best: true,
                         result:
                             "The memory diagnostic reports hardware errors during testing. This strongly suggests a problem with the newly installed memory or its configuration."
                     },
                     {
-                        text: "Run Disk Cleanup.",
+                        text: "Run a storage diagnostic to check for drive errors.",
                         result:
-                            "Disk Cleanup removes unnecessary files but does not test installed memory."
+                            "The storage diagnostic does not identify a problem that explains the unexpected restarts."
                     },
                     {
-                        text: "Update the desktop wallpaper and display settings.",
+                        text: "Review device drivers for compatibility problems.",
                         result:
-                            "Display settings are unrelated to the hardware errors recorded in the system logs."
+                            "The installed drivers appear current. The recent memory upgrade remains the strongest lead."
                     },
                     {
-                        text: "Disable the Windows Firewall.",
+                        text: "Monitor processor temperatures during demanding tasks.",
                         result:
-                            "The firewall does not explain the memory-related errors or unexpected restarts."
+                            "Processor temperatures remain within normal operating limits. The memory errors still require investigation."
                     }
                 ]
             },
@@ -86,25 +87,25 @@ const repairChallenges = [
                     "Memory testing reports errors. You inspect the workstation and discover that one memory module is not fully seated in its slot. What should you do before replacing components?",
                 choices: [
                     {
-                        text: "Power down the computer, disconnect it from power, and reseat the memory module.",
+                        text: "Reseat the memory module after safely powering down the computer.",
                         best: true,
                         result:
                             "The module is properly reseated. A follow-up memory test completes without errors, confirming that the installation was the likely cause."
                     },
                     {
-                        text: "Remove the CPU and reinstall it.",
+                        text: "Update the motherboard firmware before testing again.",
                         result:
-                            "There is no evidence of a CPU installation problem. Removing it introduces unnecessary risk."
+                            "A firmware update is not necessary yet. The improperly seated module should be corrected and retested first."
                     },
                     {
-                        text: "Format the operating system drive.",
+                        text: "Replace the motherboard and inspect its memory slots.",
                         result:
-                            "Formatting the drive would erase data and would not correct an improperly seated memory module."
+                            "Replacing the motherboard is premature. The module installation should be corrected before considering component replacement."
                     },
                     {
-                        text: "Replace the motherboard immediately.",
+                        text: "Remove the recently installed memory and test the original configuration.",
                         result:
-                            "Replacing the motherboard is premature. The memory module installation should be corrected and retested first."
+                            "This could help isolate the problem, but the visible installation issue should be corrected and tested first."
                     }
                 ]
             },
@@ -114,23 +115,23 @@ const repairChallenges = [
                     "The memory module has been reseated, and the memory test now passes. What should you do to complete the repair?",
                 choices: [
                     {
-                        text: "Run a final memory test and a system stability test under normal workloads.",
+                        text: "Run a final memory test and verify stability under normal workloads.",
                         best: true,
                         result:
                             "The system passes its final tests and operates normally under load. The customer confirms that the unexpected restarts have stopped."
                     },
                     {
-                        text: "Replace the power supply anyway.",
+                        text: "Replace the power supply and monitor system stability afterward.",
                         result:
                             "The system is now stable after correcting the memory installation. Replacing the power supply is unnecessary."
                     },
                     {
-                        text: "Reinstall Windows to prevent future crashes.",
+                        text: "Reinstall Windows and restore the employee's applications.",
                         result:
                             "The hardware issue has already been corrected. Reinstalling Windows would add unnecessary work and risk data loss."
                     },
                     {
-                        text: "Close the ticket without testing the computer.",
+                        text: "Return the computer without performing additional tests.",
                         result:
                             "A repair should always be verified. Without testing, you cannot confirm that the system is stable."
                     }
@@ -155,19 +156,19 @@ const repairChallenges = [
                             "The computer has a valid IP address, subnet mask, and default gateway. Its network adapter appears to be communicating with the local network."
                     },
                     {
-                        text: "Replace the office router.",
+                        text: "Review the router's configuration and connection status.",
                         result:
-                            "Other employees have working connections, making a general router failure less likely."
+                            "The router appears to be operating normally for other employees. The problem may be isolated to this workstation."
                     },
                     {
-                        text: "Reinstall every application on the computer.",
+                        text: "Check the workstation's network adapter driver status.",
                         result:
-                            "The problem affects network access, not just one application. Reinstalling software is premature."
+                            "The adapter driver is installed and functioning. Further network testing is needed to identify the problem."
                     },
                     {
-                        text: "Disable all network security settings.",
+                        text: "Inspect the Ethernet cable and physical network connection.",
                         result:
-                            "Disabling security settings is not an appropriate first diagnostic step and could expose the workstation."
+                            "The cable is securely connected and shows no obvious physical damage. The next step is to examine network configuration."
                     }
                 ]
             },
@@ -183,19 +184,19 @@ const repairChallenges = [
                             "The external IP address responds successfully. This indicates that the computer can reach the internet at the IP level."
                     },
                     {
-                        text: "Replace the network adapter.",
+                        text: "Test the connection to another workstation on the local network.",
                         result:
-                            "The adapter is communicating with the local network and reaching the external IP address. Replacement is not justified."
+                            "The local connection works, but this does not establish whether the computer can reach external internet destinations."
                     },
                     {
-                        text: "Change the computer's hostname.",
+                        text: "Inspect the router's external connection and status indicators.",
                         result:
-                            "The hostname does not explain why websites fail to resolve."
+                            "The router reports normal internet connectivity for the office. The affected workstation needs further testing."
                     },
                     {
-                        text: "Reset the computer to factory settings.",
+                        text: "Review the firewall logs for blocked network traffic.",
                         result:
-                            "A factory reset is excessive before identifying the actual network issue."
+                            "The firewall logs do not show relevant blocked traffic. Testing external connectivity directly would provide better evidence."
                     }
                 ]
             },
@@ -211,19 +212,19 @@ const repairChallenges = [
                             "The DNS lookup fails because the configured DNS server is not responding correctly. The evidence points to a DNS configuration or server issue."
                     },
                     {
-                        text: "Replace the Ethernet cable.",
+                        text: "Test whether the browser can reach websites using their IP addresses.",
                         result:
-                            "The successful external IP test indicates that the network connection is functioning. A cable replacement is not the best next step."
+                            "The connection to external IP addresses works. The failure appears related to translating website names into addresses."
                     },
                     {
-                        text: "Increase the computer's RAM.",
+                        text: "Inspect the network adapter for packet errors and connection drops.",
                         result:
-                            "Memory capacity does not explain the failure to resolve website names."
+                            "The adapter does not show significant connection errors. The successful external IP test suggests the physical connection is working."
                     },
                     {
-                        text: "Disable the computer's antivirus software permanently.",
+                        text: "Review browser proxy settings for incorrect configuration.",
                         result:
-                            "There is no evidence that antivirus software is responsible for the DNS failure. Permanently disabling protection is unsafe."
+                            "The proxy settings are correct. The failed DNS lookup points toward name resolution instead."
                     }
                 ]
             },
@@ -233,25 +234,25 @@ const repairChallenges = [
                     "Testing confirms that the configured DNS server is unavailable or incorrect. What is the best corrective action?",
                 choices: [
                     {
-                        text: "Correct the DNS server configuration using the organization's approved DNS settings, then test name resolution again.",
+                        text: "Apply the organization's approved DNS settings and retest name resolution.",
                         best: true,
                         result:
                             "The correct DNS settings are applied. Website names now resolve successfully, and the employee can access cloud applications."
                     },
                     {
-                        text: "Replace the office router without further testing.",
+                        text: "Replace the network adapter and verify its connection afterward.",
                         result:
-                            "The evidence identifies a DNS configuration issue on the affected workstation. Replacing shared network equipment is unnecessary."
+                            "The adapter is already communicating with external IP addresses. Replacing it would not address the DNS configuration."
                     },
                     {
-                        text: "Assign a random static IP address.",
+                        text: "Assign a new static IP address and restart the workstation.",
                         result:
                             "Changing the IP address does not directly resolve the DNS problem and could create an address conflict."
                     },
                     {
-                        text: "Disable the firewall and leave it disabled.",
+                        text: "Replace the office router and retest all network connections.",
                         result:
-                            "Disabling the firewall does not correct the DNS configuration and would weaken workstation security."
+                            "The router is functioning for other employees. The evidence identifies a DNS configuration issue on this workstation."
                     }
                 ]
             }
@@ -274,19 +275,19 @@ const repairChallenges = [
                             "Task Manager shows that CPU usage fluctuates, but the system becomes slower even when CPU utilization is moderate. Further investigation is needed."
                     },
                     {
-                        text: "Immediately replace the processor.",
+                        text: "Review Windows Update history for recent system changes.",
                         result:
-                            "There is not enough evidence to conclude that the processor is defective."
+                            "No recent updates appear to explain the performance problems. The symptoms occurring under load suggest further hardware investigation."
                     },
                     {
-                        text: "Delete the employee's documents.",
+                        text: "Inspect available storage space and recent disk activity.",
                         result:
-                            "Deleting documents is not an appropriate way to diagnose performance problems."
+                            "The system has sufficient storage space, and disk activity does not explain the sudden slowdown."
                     },
                     {
-                        text: "Disable Windows updates permanently.",
+                        text: "Check startup applications for unnecessary background processes.",
                         result:
-                            "There is no evidence that Windows Update is responsible for the symptoms."
+                            "Startup applications are not consuming enough resources to explain the overheating and shutdown symptoms."
                     }
                 ]
             },
@@ -296,25 +297,25 @@ const repairChallenges = [
                     "Task Manager does not show a consistent resource bottleneck. The computer feels unusually hot, and its fan is louder than normal. What should you investigate?",
                 choices: [
                     {
-                        text: "Monitor CPU and GPU temperatures under load using an appropriate hardware monitoring tool.",
+                        text: "Monitor CPU and GPU temperatures under load using a hardware monitoring tool.",
                         best: true,
                         result:
                             "Temperature monitoring shows that the processor temperature rises to an abnormally high level during demanding tasks."
                     },
                     {
-                        text: "Run a full disk format.",
+                        text: "Review processor utilization and clock speeds during the slowdown.",
                         result:
-                            "Formatting the drive will not address excessive processor temperatures."
+                            "Processor utilization varies, but the system's clock speed drops as the temperature increases. Thermal problems remain a strong possibility."
                     },
                     {
-                        text: "Change the screen resolution.",
+                        text: "Run a storage benchmark to evaluate drive performance.",
                         result:
-                            "Display resolution is not a useful diagnostic test for the overheating symptoms."
+                            "Storage performance is within normal limits. The unusually high temperatures still need to be investigated."
                     },
                     {
-                        text: "Install additional memory immediately.",
+                        text: "Check Windows power settings for an incorrect power plan.",
                         result:
-                            "There is no evidence that insufficient memory is causing the temperature increase."
+                            "The power plan is configured normally. The temperature readings are needed to confirm the suspected cooling problem."
                     }
                 ]
             },
@@ -324,25 +325,25 @@ const repairChallenges = [
                     "Temperature monitoring confirms overheating. You inspect the workstation and find dust around the cooling vents and a cooling fan that is not spinning consistently. What should you do?",
                 choices: [
                     {
-                        text: "Power down the computer, disconnect power, and inspect the cooling system for dust and fan problems.",
+                        text: "Power down the computer and inspect the fan and cooling system safely.",
                         best: true,
                         result:
                             "The inspection reveals restricted airflow and a failing cooling fan. Both are contributing to the overheating."
                     },
                     {
-                        text: "Increase the processor's clock speed.",
+                        text: "Review the fan control settings in the system firmware.",
                         result:
-                            "Increasing processor speed can generate additional heat and make the problem worse."
+                            "The fan settings are configured normally. The physical condition of the cooling system still needs attention."
                     },
                     {
-                        text: "Disable the temperature monitoring software.",
+                        text: "Run a processor stress test to reproduce the overheating.",
                         result:
-                            "Hiding temperature warnings does not fix the underlying cooling problem."
+                            "The system is already showing signs of overheating. Additional stress could cause unnecessary hardware damage."
                     },
                     {
-                        text: "Replace the monitor.",
+                        text: "Inspect the processor's thermal monitoring information.",
                         result:
-                            "The monitor is unrelated to the workstation's overheating."
+                            "The thermal readings confirm the overheating, but the visible fan and airflow problems need to be addressed."
                     }
                 ]
             },
@@ -352,25 +353,25 @@ const repairChallenges = [
                     "You have identified restricted airflow and a failing cooling fan. What is the appropriate repair?",
                 choices: [
                     {
-                        text: "Clean the cooling system safely, replace the defective fan, and verify temperatures under load.",
+                        text: "Clean the cooling system, replace the defective fan, and verify temperatures.",
                         best: true,
                         result:
                             "The cooling system is cleaned, the defective fan is replaced, and temperatures remain within normal operating limits during testing."
                     },
                     {
-                        text: "Continue using the computer and monitor the problem.",
+                        text: "Replace the processor and check temperatures under normal workloads.",
                         result:
-                            "Continued operation while overheating can cause hardware damage. The cooling problem needs to be corrected."
+                            "The processor is not identified as defective. The cooling system is the source of the overheating."
                     },
                     {
-                        text: "Disable automatic thermal protection.",
+                        text: "Adjust the power plan to reduce processor performance.",
                         result:
-                            "Thermal protection helps prevent hardware damage. Disabling it is unsafe."
+                            "Reducing performance may temporarily reduce heat, but it does not correct the defective fan or restricted airflow."
                     },
                     {
-                        text: "Reinstall the operating system.",
+                        text: "Continue monitoring temperatures without replacing the fan.",
                         result:
-                            "An operating system reinstall will not repair the cooling fan or restore restricted airflow."
+                            "The defective fan remains a problem. Monitoring alone will not restore proper cooling."
                     }
                 ]
             }
@@ -387,25 +388,25 @@ const repairChallenges = [
                     "The workstation may be infected. The employee is still using the computer, and unusual network activity is continuing. What should you do first?",
                 choices: [
                     {
-                        text: "Follow incident-response procedures to isolate the affected workstation from the network while preserving evidence.",
+                        text: "Follow incident-response procedures to isolate the workstation from the network.",
                         best: true,
                         result:
                             "The workstation is isolated from the network. This helps limit potential communication with malicious systems while the incident is investigated."
                     },
                     {
-                        text: "Immediately delete every suspicious file.",
+                        text: "Run a quick antivirus scan while the user continues working.",
                         result:
-                            "Deleting files before documenting and investigating the incident could destroy useful evidence."
+                            "A scan may identify threats, but leaving the potentially infected workstation connected could allow further suspicious activity."
                     },
                     {
-                        text: "Forward the suspicious attachment to coworkers for testing.",
+                        text: "Review the email attachment and its sender information.",
                         result:
-                            "Sharing a potentially malicious attachment could spread the infection to additional systems."
+                            "The email provides useful context, but the continuing network activity makes containment the immediate priority."
                     },
                     {
-                        text: "Ignore the warnings and continue working.",
+                        text: "Restart the workstation and check whether the symptoms return.",
                         result:
-                            "Continuing normal use could allow the suspected infection to spread or cause further damage."
+                            "Restarting may change or remove useful evidence and does not prevent potentially malicious network communication."
                     }
                 ]
             },
@@ -415,25 +416,25 @@ const repairChallenges = [
                     "The workstation is isolated. You need to gather information about the suspected infection. What is the best next step?",
                 choices: [
                     {
-                        text: "Document the symptoms and review security alerts, suspicious processes, and relevant system logs.",
+                        text: "Document symptoms and review security alerts, processes, and system logs.",
                         best: true,
                         result:
                             "Security alerts identify a suspicious executable that launched shortly after the email attachment was opened. The findings are documented for investigation."
                     },
                     {
-                        text: "Delete the user's email account.",
+                        text: "Review the user's browser history and recently downloaded files.",
                         result:
-                            "Deleting the account does not establish what happened and could destroy useful information."
+                            "The browser history provides useful context, but it does not fully explain the suspicious process and network activity."
                     },
                     {
-                        text: "Connect the workstation to another network to see if the symptoms continue.",
+                        text: "Check installed applications for recently added software.",
                         result:
-                            "Reconnecting a potentially infected system could expose another network to the threat."
+                            "No obvious unwanted applications are found. The security alerts and running processes provide stronger evidence."
                     },
                     {
-                        text: "Disable all system logging.",
+                        text: "Inspect the workstation's scheduled tasks and startup entries.",
                         result:
-                            "System logs are important sources of evidence during an investigation. Disabling them is counterproductive."
+                            "The inspection identifies an unfamiliar startup entry, but more investigation is needed to establish its relationship to the suspected infection."
                     }
                 ]
             },
@@ -443,25 +444,25 @@ const repairChallenges = [
                     "The security investigation identifies a suspicious executable associated with the email attachment. What should you do before attempting removal?",
                 choices: [
                     {
-                        text: "Preserve relevant evidence and follow the organization's approved malware analysis and containment procedures.",
+                        text: "Preserve relevant evidence and follow approved malware investigation procedures.",
                         best: true,
                         result:
                             "Relevant security information is preserved. The suspicious file is identified for controlled investigation and remediation."
                     },
                     {
-                        text: "Run the suspicious executable in order to see what it does.",
+                        text: "Submit the suspicious file to the organization's approved analysis service.",
                         result:
-                            "Executing suspected malware on a normal workstation could cause additional damage or spread the infection."
+                            "Analysis may be useful, but evidence should first be documented and the organization's incident-response procedures followed."
                     },
                     {
-                        text: "Upload company documents to a public malware-analysis website.",
+                        text: "Remove the suspicious startup entry and restart the workstation.",
                         result:
-                            "Uploading company documents could expose confidential business information. Use approved security procedures."
+                            "Removing the entry immediately could change important evidence. The investigation should be completed before remediation."
                     },
                     {
-                        text: "Disable antivirus protection before scanning.",
+                        text: "Run an additional antivirus scan and record its findings.",
                         result:
-                            "Disabling protection would make the investigation less safe and is not necessary."
+                            "A scan can provide useful information, but evidence preservation and the approved investigation process should come first."
                     }
                 ]
             },
@@ -471,25 +472,25 @@ const repairChallenges = [
                     "The suspicious file has been identified, relevant evidence has been preserved, and the organization's security team has approved remediation. What should happen next?",
                 choices: [
                     {
-                        text: "Use approved security tools to quarantine or remove the threat, verify the system is clean, and restore service according to incident-response procedures.",
+                        text: "Quarantine the threat, verify the system is clean, and restore service safely.",
                         best: true,
                         result:
                             "The threat is quarantined, security scans complete successfully, and the workstation is returned to service after verification and authorization."
                     },
                     {
-                        text: "Reconnect the computer immediately without scanning it.",
+                        text: "Remove the suspicious file and reconnect the workstation immediately.",
                         result:
-                            "The system must be verified as clean before being returned to the network."
+                            "Removing one file does not guarantee that the entire infection has been eliminated. Verification is necessary before reconnecting."
                     },
                     {
-                        text: "Delete all system logs and close the incident.",
+                        text: "Restore the workstation from a known-good backup after authorization.",
                         result:
-                            "Deleting logs destroys valuable records and does not verify that the infection has been removed."
+                            "Restoration may be appropriate if the infection cannot be reliably removed, but the approved remediation findings should guide that decision."
                     },
                     {
-                        text: "Disable antivirus protection permanently.",
+                        text: "Disable the affected user's account and close the incident.",
                         result:
-                            "Removing security protection would leave the workstation vulnerable to future threats."
+                            "Account restrictions may be necessary in some incidents, but they do not remove the infection from the workstation."
                     }
                 ]
             }
@@ -506,25 +507,25 @@ const repairChallenges = [
                     "The employee reports missing files and unusually slow access to documents. What should you investigate first?",
                 choices: [
                     {
-                        text: "Review disk-related errors in Event Viewer and inspect the drive's reported health.",
+                        text: "Review Event Viewer for disk errors and inspect the drive's health.",
                         best: true,
                         result:
                             "The system logs contain repeated disk read errors. The drive's reported health also indicates a possible hardware problem."
                     },
                     {
-                        text: "Immediately reinstall Windows.",
+                        text: "Inspect Task Manager for high disk utilization and activity.",
                         result:
-                            "Reinstalling Windows could overwrite data and does not address a potentially failing storage device."
+                            "Disk utilization is unusually high, but this does not establish whether the drive is physically failing."
                     },
                     {
-                        text: "Replace the computer's graphics card.",
+                        text: "Review the system's available storage space and file system.",
                         result:
-                            "The symptoms point toward storage problems, not a graphics card failure."
+                            "The drive has sufficient free space. The missing files and read errors suggest a possible storage hardware problem."
                     },
                     {
-                        text: "Delete large personal documents.",
+                        text: "Check for recent operating system updates and driver changes.",
                         result:
-                            "Deleting files does not diagnose the reported read errors and could remove important business data."
+                            "No recent updates explain the disk read errors. Storage health should be investigated further."
                     }
                 ]
             },
@@ -534,25 +535,25 @@ const repairChallenges = [
                     "Repeated disk read errors are present. What is the most useful next diagnostic action?",
                 choices: [
                     {
-                        text: "Review the drive's SMART health information using an appropriate diagnostic utility.",
+                        text: "Review the drive's SMART health information using a diagnostic utility.",
                         best: true,
                         result:
                             "SMART information reports worsening drive health and a warning associated with the storage device."
                     },
                     {
-                        text: "Run a graphics benchmark.",
+                        text: "Run a file system check to identify logical disk errors.",
                         result:
-                            "A graphics benchmark does not test storage device health."
+                            "A file system check may identify logical problems, but the existing read errors make hardware health a priority."
                     },
                     {
-                        text: "Change the monitor's refresh rate.",
+                        text: "Inspect storage connections and check for loose cables.",
                         result:
-                            "The display settings are unrelated to the disk errors."
+                            "The storage connections appear secure. The drive's health warning still needs to be addressed."
                     },
                     {
-                        text: "Disable the computer's network adapter.",
+                        text: "Run a disk performance test to measure read speeds.",
                         result:
-                            "The network adapter is unrelated to the storage warnings."
+                            "The drive performs poorly during testing, but SMART diagnostics provide more useful information about its reported health."
                     }
                 ]
             },
@@ -562,25 +563,25 @@ const repairChallenges = [
                     "SMART diagnostics indicate that the drive may be failing. The employee has not backed up important business files. What should you prioritize?",
                 choices: [
                     {
-                        text: "Follow the organization's data-recovery procedures and prioritize preserving or recovering important files using an appropriate method.",
+                        text: "Follow data-recovery procedures and prioritize preserving important files.",
                         best: true,
                         result:
                             "The technician prioritizes data preservation and successfully protects the available important files before proceeding with replacement."
                     },
                     {
-                        text: "Run repeated intensive disk benchmarks.",
+                        text: "Run a full disk scan to locate every damaged sector.",
                         result:
-                            "Additional stress on a failing drive could make data recovery more difficult."
+                            "An intensive scan could put additional stress on a failing drive and make data recovery more difficult."
                     },
                     {
-                        text: "Format the drive to clear the errors.",
+                        text: "Attempt to repair the file system before creating a backup.",
                         result:
-                            "Formatting destroys data and does not repair a physically failing drive."
+                            "File system repairs may change data on the drive. Important files should be protected first."
                     },
                     {
-                        text: "Continue using the drive until it stops working.",
+                        text: "Create a new partition and move the employee's files.",
                         result:
-                            "Waiting could result in permanent data loss. The warning signs should be taken seriously."
+                            "Creating partitions on a potentially failing drive does not provide reliable data protection."
                     }
                 ]
             },
@@ -590,25 +591,25 @@ const repairChallenges = [
                     "Important files have been preserved, and diagnostics confirm that the storage device is failing. What is the appropriate final repair?",
                 choices: [
                     {
-                        text: "Replace the failing drive, install or restore the operating system, restore verified data, and test the replacement.",
+                        text: "Replace the failing drive, restore the system and data, and verify operation.",
                         best: true,
                         result:
                             "The failing drive is replaced. The operating system and protected files are restored, and the new storage device passes verification."
                     },
                     {
-                        text: "Keep the failing drive installed and clear its SMART warning.",
+                        text: "Repair the existing drive and continue monitoring its SMART status.",
                         result:
-                            "Clearing or ignoring a warning does not repair the storage hardware."
+                            "Software repairs cannot reliably correct a physically failing storage device."
                     },
                     {
-                        text: "Replace the computer's RAM.",
+                        text: "Reinstall Windows on the existing drive and restore the user's files.",
                         result:
-                            "The diagnostic evidence identifies a failing storage device, not a memory problem."
+                            "Reinstalling Windows on a failing drive risks further data loss and does not correct the hardware problem."
                     },
                     {
-                        text: "Delete the employee's important files and close the ticket.",
+                        text: "Replace the motherboard and reconnect the original storage device.",
                         result:
-                            "The objective is to protect and restore business data, not discard it."
+                            "The diagnostic evidence identifies a failing storage device, not a motherboard problem."
                     }
                 ]
             }
